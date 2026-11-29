@@ -45,32 +45,6 @@ async function loadPost(post) {
   });
 }
 
-function addCopyButtons() {
-  document.querySelectorAll('pre').forEach(pre => {
-    const existing = pre.querySelector('.copy-btn');
-    if (existing) existing.remove();
-
-    const btn = document.createElement('button');
-    btn.className = 'copy-btn';
-    btn.textContent = 'Copy';
-
-    btn.addEventListener('click', () => {
-      const code = pre.querySelector('code').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        const original = btn.textContent;
-        btn.textContent = 'Copied!';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.classList.remove('copied');
-        }, 2000);
-      });
-    });
-
-    pre.appendChild(btn);
-  });
-}
-
 // Initialize
 // Tab creation is now handled by js/script.js for both JA and EN language sets.
 // window.onload = createTabs;

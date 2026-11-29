@@ -167,6 +167,10 @@ document.addEventListener('DOMContentLoaded', () => {
         : { companyName: data.company_name, email: data.company_email, contact: data.company_contact, sector: data.company_sector, projectRequirements: data.project_requirements };
       payload.recaptchaToken = currentRecaptchaToken;
 
+      // Meta Pixel: one ID shared by the browser event and (later) the server-side event
+      const eventId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+      payload.eventId = eventId;
+
       reviewConfirmBtn.disabled = true;
       reviewConfirmBtn.textContent = msg.sending;
       try {
@@ -176,6 +180,17 @@ document.addEventListener('DOMContentLoaded', () => {
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error(res.status);
+
+        // Meta Pixel: fire only after Lambda confirmed the submission
+        if (typeof fbq === 'function') {
+          fbq(
+            'track',
+            isCandidate ? 'SubmitApplication' : 'Lead',
+            { content_category: isCandidate ? 'candidate' : 'client', language: lang },
+            { eventID: eventId }
+          );
+        }
+
         reviewContentDump.innerHTML = `<p style="color:#16a34a;font-weight:600">${msg.success}</p>`;
         reviewConfirmBtn.closest('.form-action-row').classList.add('hidden');
         form.reset();
