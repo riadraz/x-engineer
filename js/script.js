@@ -181,16 +181,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (!res.ok) throw new Error(res.status);
 
-        // Meta Pixel: fire only after Lambda confirmed the submission
-        if (typeof fbq === 'function') {
-          fbq(
-            'track',
-            isCandidate ? 'SubmitApplication' : 'Lead',
-            { content_category: isCandidate ? 'candidate' : 'client', language: lang },
-            { eventID: eventId }
-          );
-        }
-
+// Meta Pixel: fire only after Lambda confirmed the submission
+if (typeof fbq === 'function') {
+  fbq(
+    'track',
+    isCandidate ? 'SubmitApplication' : 'Lead',
+    { content_category: isCandidate ? 'candidate' : 'corporate', language: lang },
+    { eventID: eventId }
+  );
+}
         reviewContentDump.innerHTML = `<p style="color:#16a34a;font-weight:600">${msg.success}</p>`;
         reviewConfirmBtn.closest('.form-action-row').classList.add('hidden');
         form.reset();
