@@ -135,6 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
         .join('');
       reviewConfirmBtn.closest('.form-action-row').classList.remove('hidden');
       reviewContentDump.innerHTML = reviewHTML;
+      reviewConfirmBtn.disabled = false;
+      reviewConfirmBtn.textContent = msg.confirm;
       showPane(reviewPane);
     }
 
