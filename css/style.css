@@ -406,6 +406,13 @@ body {
   border-bottom: none !important;
 }
 
+.doc-tab-menu {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .form-tab-btn {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
