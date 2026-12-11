@@ -18,7 +18,7 @@ X-Engineer is a bilingual (Japanese/English) portfolio and talent site hosted as
 3. **API Gateway:** `xEngineer-Pipeline-API`, path `/register` (OPTIONS and POST), CORS enabled.
 4. **Routing:** Lambda proxy integration forwards the request to Lambda.
 5. **Lambda:** `xEngineer-commitFinalRegistration` verifies reCAPTCHA, removes the token, generates a UUID and timestamp, saves to DynamoDB, and sends emails through SES.
-6. **Storage and email:** DynamoDB table `LeadsAndApplications` (pay-per-request), plus SES emails to the client (confirmation) and the admin (notification).
+6. **Storage and email:** DynamoDB table `LeadsAndApplications` (pay-per-request), plus SES emails to the submitter (candidate or corporate customer confirmation) and the admin (notification).
 
 ## AWS Components
 
@@ -79,7 +79,7 @@ X-Engineer is a bilingual (Japanese/English) portfolio and talent site hosted as
 | Verified sender | `mmcldint@mail.moses20608.click` |
 | Sender display name | `MM Digital Engagement` |
 | Admin inbox | `riadraz@gmail.com` |
-| Emails per submission | Two: client confirmation (bilingual EN/JA) and admin notification (raw payload) |
+| Emails per submission | Two: submitter confirmation (bilingual EN/JA) and admin notification (raw payload) |
 
 ### 7. Amazon S3
 
@@ -115,7 +115,7 @@ X-Engineer is a bilingual (Japanese/English) portfolio and talent site hosted as
 | 9 | Lambda | Removes the token (`delete body.recaptchaToken`) | n/a |
 | 10 | Lambda | Generates a UUID and ISO timestamp | n/a |
 | 11 | Lambda | Saves to DynamoDB (`PutCommand`) | n/a |
-| 12 | Lambda | Sends client and admin emails via SES (`Promise.allSettled`) | n/a |
+| 12 | Lambda | Sends submitter and admin emails via SES (`Promise.allSettled`) | n/a |
 | 13 | Lambda | Returns 200 with the entry ID | n/a |
 | 14 | Frontend | Shows success; resets the form and reCAPTCHA | n/a |
 

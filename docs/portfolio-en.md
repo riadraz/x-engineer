@@ -2,7 +2,7 @@
 
 ## 👤 Profile
 
-Bilingual AWS cloud engineer (English / Japanese — JLPT certified) with hands-on delivery experience across Japanese SIer (SI) environments. Specialized in XOps execution, cloud-native architecture, and end-to-end project delivery for enterprise IT clients in Japan.
+Bilingual AWS cloud engineer (English / Japanese — JLPT certified) with hands-on delivery experience across Japanese SIer (SI) environments. Specialized in XOps execution, cloud-native architecture, and end-to-end project delivery for enterprise corporate customers in Japan.
 
 | Field | Details |
 |---|---|
@@ -12,7 +12,7 @@ Bilingual AWS cloud engineer (English / Japanese — JLPT certified) with hands-
 | **GitHub** | [github.com/riadraz](https://github.com/riadraz) |
 | **Personal** | Married, father of one son |
 
-Available as a remote freelance technical lead, staffing consultant, and cloud engineering specialist — bridging global technical talent with Japanese enterprise IT.
+Available as a remote technical lead and cloud engineering specialist, delivering outsourced AWS and multicloud operations to Japanese enterprises as fixed-scope deliverables or monthly retainers. Our global engineering team works under our own direction and management.
 
 ---
 
@@ -32,26 +32,26 @@ Available as a remote freelance technical lead, staffing consultant, and cloud e
 
 | Area | Details |
 |---|---|
-| **System Integration (SI)** | • Requirements definition through go-live delivery for Japanese enterprise clients<br>• Architecture design documentation (基本設計 / 詳細設計) in Japanese and English<br>• Vendor coordination, stakeholder management, and progress reporting (WBS, Redmine, Backlog)<br>• On-premise to AWS migration — lift-and-shift, re-platforming, re-architecting<br>• SAP, ERP, CRM integration with cloud-native pipelines |
-| **SIer Engagement Model** | • Embedded as a technical lead within Japanese SIer project teams<br>• Bridge engineer role — translating business requirements between Japanese clients and global engineering teams<br>• Code review, architecture review, and quality gate enforcement<br>• Post-go-live operations handover and runbook authoring |
+| **System Integration (SI)** | • Requirements definition through go-live delivery for Japanese enterprise corporate customers<br>• Architecture design documentation (基本設計 / 詳細設計) in Japanese and English<br>• Vendor coordination, stakeholder management, and progress reporting (WBS, Redmine, Backlog)<br>• On-premise to AWS migration — lift-and-shift, re-platforming, re-architecting<br>• SAP, ERP, CRM integration with cloud-native pipelines |
+| **SIer Engagement Model** | • Engaged as a technical lead for Japanese SIer projects<br>• Bridge engineer role — translating business requirements between Japanese-speaking corporate customers and global engineering teams<br>• Code review, architecture review, and quality gate enforcement<br>• Post-go-live operations handover and runbook authoring |
 
 ---
 
-## 🎯 Talent Acquisition & Team Leadership
+## 🎯 Team Leadership (Directing Our Own Team)
 
 | Area | Details |
 |---|---|
-| **Remote Freelance IT Task Management** | • Sourcing, vetting, and onboarding remote engineers across APAC and South/Southeast Asia<br>• Task decomposition, sprint planning, and delivery tracking for distributed teams<br>• Async communication frameworks (Slack, Teams, Notion, GitHub Issues)<br>• Performance review, skill gap analysis, and upskilling roadmaps<br>• Contract and SLA management for freelance technical contributors |
+| **Remote IT Team Operations** | • Vetting and onboarding remote engineers joining our own projects<br>• Task decomposition, sprint planning, and delivery tracking for distributed teams<br>• Async communication frameworks (Slack, Teams, Notion, GitHub Issues)<br>• Performance review, skill gap analysis, and upskilling roadmaps<br>• Contract and SLA management on a deliverable/retainer basis |
 | **Virtualization & Remote Infrastructure** | • Virtual office setup — cloud-based workstations (Amazon WorkSpaces, AppStream)<br>• Remote dev environment standardization (Dev Containers, AWS Cloud9, VS Code Remote)<br>• VPN and Zero Trust network access for distributed teams (AWS Client VPN, Verified Access)<br>• Infrastructure monitoring and on-call rotation setup for remote operations |
 
 ---
 
-## 🌏 Bilingual IT Staffing — Japan Market
+## 🌏 Global Engineer Development (In-House Team Building)
 
 | Area | Details |
 |---|---|
-| **Foreigner IT Specialist Placement** | • End-to-end staffing pipeline for non-Japanese engineers targeting Japanese SIer roles<br>• JLPT N2–N1 technical language coaching alongside AWS/cloud skills training<br>• 4-month intensive bootcamp: 700–800 hours of AWS cloud-ready training<br>• 3–5 year career roadmap: hybrid engineer → full-stack SE → PM → CTO track<br>• Compliance with Japanese labor law (有料職業紹介事業 / 労働者派遣事業 licensing) |
-| **Bridge Engineering** | • Technical documentation authoring in both Japanese and English<br>• Meeting facilitation and specification translation between Japanese clients and overseas teams<br>• Culture-aware project communication and escalation handling |
+| **Candidate Training & Development** | • Developing engineer candidates to staff our own deliverable/retainer projects, directed and managed by us<br>• JLPT N2–N1 technical language training<br>• 4-month intensive bootcamp (planned): 700–800 hours of AWS cloud-ready training<br>• Example 3–5 year career roadmap: hybrid engineer → full-stack SE → PM → CTO track<br>• Note: we do not operate job placement or worker dispatch. Those businesses will be handled by a separate group company to be established in Japan |
+| **Bridge Engineering** | • Technical documentation authoring in both Japanese and English<br>• Meeting facilitation and specification translation between Japanese-speaking corporate customers and overseas teams<br>• Culture-aware project communication and escalation handling |
 
 ---
 
@@ -62,7 +62,7 @@ Available as a remote freelance technical lead, staffing consultant, and cloud e
 | **Cloud Cost Reduction** | • Baseline cost audit and waste identification<br>• Reserved capacity planning and Savings Plans modeling<br>• Architecture rightsizing — EC2, RDS, Lambda, S3 storage class transitions<br>• Serverless migration for cost-per-execution billing model<br>• Typical outcome: 25–40% cost reduction within 90 days of engagement |
 | **Disaster Recovery (DR)** | • RTO/RPO definition and DR tier classification (Warm Standby, Pilot Light, Multi-Region Active-Active)<br>• DR runbook authoring and tabletop exercise facilitation<br>• Automated failover — Route 53 health checks, Aurora Global Database, S3 Cross-Region Replication<br>• Chaos engineering and DR validation (AWS Fault Injection Simulator) |
 | **Cloud Migration** | • Migration readiness assessment (MRA) and 7R classification (Retire, Retain, Rehost, Replatform, Repurchase, Refactor, Re-architect)<br>• AWS Migration Hub, Server Migration Service (SMS), Database Migration Service (DMS)<br>• Schema conversion and database re-platforming (Oracle → Aurora PostgreSQL, SQL Server → RDS)<br>• Cutover planning, rollback strategy, and hypercare period operations |
-| **Issue Resolution / Bug Fixing** | • Production incident triage — CloudWatch Logs Insights, X-Ray distributed tracing, EventBridge patterns<br>• Root cause analysis documentation (5-Why, Ishikawa) for SIer clients<br>• Lambda cold start optimization, timeout tuning, memory rightsizing<br>• API Gateway error diagnosis (CORS, 502/504 integration failures, throttling) |
+| **Issue Resolution / Bug Fixing** | • Production incident triage — CloudWatch Logs Insights, X-Ray distributed tracing, EventBridge patterns<br>• Root cause analysis documentation (5-Why, Ishikawa) for SIer corporate customers<br>• Lambda cold start optimization, timeout tuning, memory rightsizing<br>• API Gateway error diagnosis (CORS, 502/504 integration failures, throttling) |
 | **Refactor & Replatforming** | • Monolith decomposition into microservices (ECS Fargate, API Gateway, Lambda)<br>• Legacy Java/.NET lift-and-replatform to containerized workloads on EKS<br>• Database engine migration with zero-downtime cutover strategy<br>• Strangler fig pattern implementation for gradual migration |
 
 ---
@@ -99,10 +99,12 @@ Available as a remote freelance technical lead, staffing consultant, and cloud e
 ## 📬 Engagement
 
 Available for:
-- Remote freelance engagements (AWS architecture, XOps delivery, DR, migration)
+- Remote technical engagements (AWS architecture, XOps delivery, DR, migration)
 - SIer project embedding (bridge engineer, technical lead)
-- Bilingual IT staffing and talent pipeline consulting
-- Cloud cost optimization advisory (fixed-scope or retainer)
+- Cloud cost optimization advisory
+- Monthly operations and monitoring support
+
+All engagements are delivered as fixed-scope deliverables or monthly retainers.
 
 **Contact**: Use the candidate or corporate form on this site to initiate an engagement discussion.
 

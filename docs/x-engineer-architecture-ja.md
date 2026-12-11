@@ -18,7 +18,7 @@ X-Engineer は、GitHub Pages で静的サイトとして公開している日�
 3. **API Gateway:** `xEngineer-Pipeline-API`、パス `/register`（OPTIONS と POST）、CORS 有効。
 4. **ルーティング:** Lambda プロキシ統合でリクエストを Lambda に転送します。
 5. **Lambda:** `xEngineer-commitFinalRegistration` が reCAPTCHA を検証し、トークンを削除し、UUID とタイムスタンプを生成して DynamoDB に保存し、SES でメールを送信します。
-6. **保存とメール:** DynamoDB テーブル `LeadsAndApplications`（オンデマンド）、SES によるクライアント宛て確認メールと管理者宛て通知メール。
+6. **保存とメール:** DynamoDB テーブル `LeadsAndApplications`（オンデマンド）、SES による申込者（候補者・法人のお客様）宛て確認メールと管理者宛て通知メール。
 
 ## AWS コンポーネント
 
@@ -79,7 +79,7 @@ X-Engineer は、GitHub Pages で静的サイトとして公開している日�
 | 認証済み送信元 | `mmcldint@mail.moses20608.click` |
 | 送信者表示名 | `MM Digital Engagement` |
 | 管理者受信箱 | `riadraz@gmail.com` |
-| 1 送信あたりのメール | 2 通：クライアント確認メール（日英バイリンガル）と管理者通知メール（生ペイロード含む） |
+| 1 送信あたりのメール | 2 通：申込者確認メール（日英バイリンガル）と管理者通知メール（生ペイロード含む） |
 
 ### 7. Amazon S3
 
@@ -115,7 +115,7 @@ X-Engineer は、GitHub Pages で静的サイトとして公開している日�
 | 9 | Lambda | トークンを削除（`delete body.recaptchaToken`） | なし |
 | 10 | Lambda | UUID と ISO タイムスタンプを生成 | なし |
 | 11 | Lambda | DynamoDB に保存（`PutCommand`） | なし |
-| 12 | Lambda | SES でクライアント宛て・管理者宛てメールを送信（`Promise.allSettled`） | なし |
+| 12 | Lambda | SES で申込者宛て・管理者宛てメールを送信（`Promise.allSettled`） | なし |
 | 13 | Lambda | 200 と entry ID を返却 | なし |
 | 14 | フロントエンド | 成功メッセージを表示し、フォームと reCAPTCHA をリセット | なし |
 
