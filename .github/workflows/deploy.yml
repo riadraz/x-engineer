@@ -32,6 +32,17 @@ jobs:
           echo "=== Generated docs/manifest.json ==="
           cat docs/manifest.json
 
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html company.html privacy.html CNAME css js images docs _site/
+          rm -rf _site/docs/archive _site/docs/x-engineer-cloudformation.yaml
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
