@@ -18,5 +18,15 @@
     "id": "x-engineer-architecture-ja",
     "title": "X Engineer Architecture (JA)",
     "file": "docs/x-engineer-architecture-ja.md"
+  },
+  {
+    "id": "aws-architecture-cost-audit-part1-ja",
+    "title": "Aws Architecture Cost & Audit (JA)",
+    "file": "docs/aws-architecture-cost-audit-part1-ja.md"
+  },
+  {
+    "id": "aws-architecture-cost-audit-part1-en",
+    "title": "Aws Architecture Cost & Audit (EN)",
+    "file": "docs/aws-architecture-cost-audit-part1-en.md"
   }
 ]
