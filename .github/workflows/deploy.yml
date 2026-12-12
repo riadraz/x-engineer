@@ -34,14 +34,16 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir _site
-          cp -r index.html company.html privacy.html CNAME css js images docs _site/
+          mkdir -p _site
+          for f in index.html company.html privacy.html CNAME; do
+            cp "$f" _site/
+          done
+          for d in css js images docs; do
+            if [ -d "$d" ]; then cp -r "$d" _site/; else echo "skip missing dir: $d"; fi
+          done
           rm -rf _site/docs/archive _site/docs/x-engineer-cloudformation.yaml
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '_site'
+          echo "=== _site contents ==="
+          find _site -maxdepth 2 | sort
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -49,7 +51,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
   deploy:
     needs: build
