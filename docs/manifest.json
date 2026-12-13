@@ -21,12 +21,22 @@
   },
   {
     "id": "aws-architecture-cost-audit-part1-ja",
-    "title": "Aws Architecture Cost & Audit (JA)",
+    "title": "Aws Architecture Cost & Audit P1 (JA)",
     "file": "docs/aws-architecture-cost-audit-part1-ja.md"
   },
   {
     "id": "aws-architecture-cost-audit-part1-en",
-    "title": "Aws Architecture Cost & Audit (EN)",
+    "title": "Aws Architecture Cost & Audit P1 (EN)",
     "file": "docs/aws-architecture-cost-audit-part1-en.md"
+  },
+   {
+    "id": "aws-architecture-cost-audit-part2-ja",
+    "title": "Aws Architecture Cost & Audit P2 (JA)",
+    "file": "docs/aws-architecture-cost-audit-part2-ja.md"
+  },
+   {
+    "id": "aws-architecture-cost-audit-part2-en",
+    "title": "Aws Architecture Cost & Audit P2 (EN)",
+    "file": "docs/aws-architecture-cost-audit-part2-en.md"
   }
 ]

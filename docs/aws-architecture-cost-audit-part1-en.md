@@ -8,6 +8,7 @@
 - The yardstick is the **six pillars** of the AWS Well-Architected Framework.
 - Cost is only one pillar. The biggest savings often come from fixes found while checking security and reliability.
 - The output is a short report, not a pile of console screenshots.
+- Know the boundaries first: the shared responsibility model, service SLAs, and local legal and compliance rules decide what you can and should check.
 
 ## 1. What "audit" means here
 
@@ -34,7 +35,39 @@ This series covers the first one: a practical review that ends in a prioritized 
 
 Reference: <https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html>
 
-## 3. Where the money usually leaks
+## 3. Boundaries: who is responsible for what
+
+**Shared responsibility.** AWS is responsible for security *of* the cloud (facilities, hardware, core services). You are responsible for security *in* the cloud (IAM, data, configuration, network rules). The split depends on the service: more is yours with EC2, less with a managed service such as Lambda or S3. An audit checks your side of the line.
+
+Reference: <https://aws.amazon.com/compliance/shared-responsibility-model/>
+
+**Reliability, availability and SLA are three different things.**
+
+| Term | Meaning |
+|---|---|
+| Reliability | The workload does what it should and recovers from failure |
+| Availability | The share of time it is usable, a measured number |
+| SLA | A contractual commitment per AWS service. The remedy is service credits, not a guarantee of uptime |
+
+| Availability target | Downtime per 30 days (approx.) |
+|---|---|
+| 99.9% | 43 minutes |
+| 99.99% | 4.3 minutes |
+| 99.999% | 26 seconds |
+
+An AWS service SLA does not make your workload that available. Your design (Multi-AZ, backups, failover) decides that. Check each service's SLA here: <https://aws.amazon.com/legal/service-level-agreements/>
+
+**Legal and compliance: locale matters.**
+
+- **Data location:** where is data stored and processed? The Tokyo and Osaka Regions are the options for keeping data in Japan.
+- **Privacy law:** personal data falls under Japan's APPI (個人情報保護法), including transfers outside Japan. GDPR applies if you handle EU residents' data.
+- **Sector rules:** FISC guidelines for financial services, ISMAP when serving government agencies.
+- **Evidence:** AWS Artifact provides AWS's compliance reports and agreements.
+- **Authorization:** get written approval and a defined scope from the account owner, use read-only access, and follow AWS's penetration testing policy for anything beyond a review.
+
+This is a general overview, not legal advice. Confirm your obligations with qualified counsel.
+
+## 4. Where the money usually leaks
 
 1. Oversized or idle EC2 and RDS instances
 2. Unattached EBS volumes and old snapshots
@@ -44,18 +77,18 @@ Reference: <https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome
 
 Most of these are cheap to find and cheap to fix. That is why a cost pass is a good first step.
 
-## 4. The audit flow
+## 5. The audit flow
 
 | Step | What happens |
 |---|---|
-| 1. Scope | Which accounts, Regions and workloads |
+| 1. Scope | Which accounts, Regions and workloads, plus legal and compliance constraints |
 | 2. Collect | Console, AWS CLI, Terraform / CloudFormation, diagrams |
 | 3. Assess | Check against the six pillars |
 | 4. Rate | Critical / High / Medium / Low |
 | 5. Report | Finding, evidence, impact, recommended fix |
 | 6. Verify | Confirm the fixes were actually applied |
 
-## 5. What a finding looks like
+## 6. What a finding looks like
 
 | Finding | Severity | Recommendation |
 |---|---|---|
@@ -67,7 +100,7 @@ Most of these are cheap to find and cheap to fix. That is why a cost pass is a g
 
 Every finding needs four parts: **what, evidence, impact, fix**.
 
-## 6. Try it: three read-only checks
+## 7. Try it: three read-only checks
 
 These only read data. Use a role with read-only permissions (for example `ReadOnlyAccess` or `SecurityAudit`).
 
@@ -89,7 +122,7 @@ Three commands, three pillars: security, security, cost.
 
 ## Next
 
-Part 2 goes deeper into the checks. Parts 3 and 4 follow later in the series.
+Part 2 covers the governance blueprint: building cost and audit controls into the architecture. Parts 3 and 4 follow later in the series.
 
 ---
 
