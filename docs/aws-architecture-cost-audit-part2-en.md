@@ -104,8 +104,3 @@ Baking cost and audit controls into the first architecture saves engineering hou
 ## Next
 
 Parts 3 and 4 follow later in the series.
-
----
-
-**X-Engineers** (MM Digital Engagement Inc.) designs and operates AWS and multicloud environments as fixed-scope deliverables and managed services.
-Contact: <https://x-engineer.moses20608.click/?utm_source=qiita&utm_medium=blog&utm_campaign=blog#corporate-form-pane>

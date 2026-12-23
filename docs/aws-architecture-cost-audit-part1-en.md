@@ -123,8 +123,3 @@ Three commands, three pillars: security, security, cost.
 ## Next
 
 Part 2 covers the governance blueprint: building cost and audit controls into the architecture. Parts 3 and 4 follow later in the series.
-
----
-
-**X-Engineers** (MM Digital Engagement Inc.) designs and operates AWS and multicloud environments as fixed-scope deliverables and managed services.
-Contact: <https://x-engineer.moses20608.click/?utm_source=qiita&utm_medium=blog&utm_campaign=blog#corporate-form-pane>

@@ -208,7 +208,7 @@ X-Engineer is a bilingual (Japanese/English) portfolio and talent site hosted as
 
 ### Lambda configuration (AWS CLI)
 
-All commands use `aws lambda update-function-configuration --function-name xEngineer-commitFinalRegistration --region us-east-1`.
+All commands use aws lambda update-function-configuration --function-name xEngineer-commitFinalRegistration --region us-east-1.
 
 | Setting | Option | Example value |
 |---|---|---|
@@ -218,7 +218,7 @@ All commands use `aws lambda update-function-configuration --function-name xEngi
 
 ### Infrastructure (CloudFormation)
 
-Deploy with `aws cloudformation deploy` using template docs/x-engineer-cloudformation.yaml.
+Deploy with aws cloudformation deploy using template docs/x-engineer-cloudformation.yaml.
 
 | Option | Value |
 |---|---|

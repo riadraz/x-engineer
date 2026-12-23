@@ -104,8 +104,3 @@ aws budgets describe-budgets \
 ## 次回予告
 
 Part 3、Part 4は後日公開予定です。
-
----
-
-**X-Engineers**（MM Digital Engagement Inc.）は、AWS・マルチクラウド環境の設計と運用を、成果物ベースの契約およびマネージドサービスとして提供しています。
-お問い合わせ：<https://x-engineer.moses20608.click/?utm_source=qiita&utm_medium=blog&utm_campaign=blog#corporate-form-pane>

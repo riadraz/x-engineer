@@ -208,7 +208,7 @@ X-Engineer は、GitHub Pages で静的サイトとして公開している日�
 
 ### Lambda 設定（AWS CLI）
 
-すべて `aws lambda update-function-configuration --function-name xEngineer-commitFinalRegistration --region us-east-1` を使用します。
+すべて aws lambda update-function-configuration --function-name xEngineer-commitFinalRegistration --region us-east-1 を使用します。
 
 | 設定 | オプション | 値の例 |
 |---|---|---|
@@ -218,7 +218,7 @@ X-Engineer は、GitHub Pages で静的サイトとして公開している日�
 
 ### インフラ（CloudFormation）
 
-`aws cloudformation deploy` とテンプレート docs/x-engineer-cloudformation.yaml で全体をデプロイします。
+aws cloudformation deploy とテンプレート docs/x-engineer-cloudformation.yaml で全体をデプロイします。
 
 | オプション | 値 |
 |---|---|
