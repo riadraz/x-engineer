@@ -1,38 +1,108 @@
 import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
-import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
+import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 
 const s3 = new S3Client({ region: "us-east-1" });
-const ses = new SESClient({ region: "us-east-1" });
+const ses = new SESv2Client({ region: "us-east-1" });
+
+const BUCKET = "moses-mails";
+const PREFIX = "general-mails/";
+const COMPANY_ADDRESS = "mmcldint@mail.moses20608.click";
+const FORWARD_TO = "riadraz@gmail.com";
+
+// The body is passed on byte for byte, so only headers that describe it or
+// belong to the conversation are kept. Everything else is dropped.
+const KEEP = /^(mime-version|content-.*|date|cc|in-reply-to|references)$/i;
+
+// Failures that a retry cannot fix. For these a short notice is sent instead.
+const PERMANENT = new Set(["AccessDeniedException", "BadRequestException", "MessageRejected"]);
+
+// latin1 maps every byte to one character, so no byte is changed.
+function splitMessage(raw) {
+    const text = raw.toString("latin1");
+    const gap = /\r?\n\r?\n/.exec(text);
+    const head = gap ? text.slice(0, gap.index) : text;
+    const body = gap ? raw.subarray(gap.index + gap[0].length) : Buffer.alloc(0);
+    const headers = [];
+    for (const line of head.split(/\r?\n/)) {
+        if (/^[ \t]/.test(line) && headers.length) {
+            headers[headers.length - 1].value += `\r\n${line}`;
+        } else {
+            const colon = line.indexOf(":");
+            if (colon > 0) headers.push({ name: line.slice(0, colon).trim(), value: line.slice(colon + 1).trim() });
+        }
+    }
+    return { headers, body };
+}
+
+const unfold = (value) => value.replace(/\r\n[ \t]+/g, " ").trim();
+
+// Shows the sender's own name, but sends from the verified company address.
+function fromHeader(originalFrom) {
+    const match = /^(.*?)<([^<>]*)>/.exec(unfold(originalFrom));
+    const address = (match ? match[2] : unfold(originalFrom)).replace(/[^\x21-\x7e]|["\\]/g, "");
+    const name = match ? match[1].trim() : "";
+    let shown = `"${address || "Unknown sender"}"`;
+    if (/^(?:"[^"\\\x00-\x1f\x7f-\xff]*"|[A-Za-z0-9!#$%&'*+\-/=?^_`{|}~ ]+)$/.test(name)) {
+        shown = name; // already valid: quoted, encoded or plain words
+    } else if (/^[\x20-\x7e]+$/.test(name) && !/["\\]|=\?/.test(name)) {
+        shown = `"${name}"`; // for example: Client Co., Ltd.
+    }
+    return `${shown}\r\n <${COMPANY_ADDRESS}>`;
+}
+
+function buildForward(raw, record) {
+    const { headers, body } = splitMessage(raw);
+    const get = (name) => headers.find((h) => h.name.toLowerCase() === name)?.value;
+    const from = get("from") || record.mail.source;
+    const suspicious = [record.receipt?.spamVerdict, record.receipt?.dmarcVerdict].some((v) => v?.status === "FAIL");
+
+    const lines = [
+        `From: ${fromHeader(from)}`,
+        `Reply-To: ${get("reply-to") || from}`,
+        `To: ${FORWARD_TO}`,
+        `Subject: ${suspicious ? "[CHECK SENDER] " : ""}${get("subject") || "(No Subject)"}`,
+        ...headers.filter((h) => KEEP.test(h.name)).map((h) => `${h.name}: ${h.value}`)
+    ];
+    return Buffer.concat([Buffer.from(`${lines.join("\r\n")}\r\n\r\n`, "latin1"), body]);
+}
+
+const send = (Content) => ses.send(new SendEmailCommand({
+    FromEmailAddress: COMPANY_ADDRESS,
+    // Only this address receives the mail, whatever the To and Cc headers say.
+    Destination: { ToAddresses: [FORWARD_TO] },
+    Content
+}));
+
+function sendNotice(record, key, reason) {
+    const from = record.mail.commonHeaders?.from?.join(", ") || record.mail.source;
+    const subject = record.mail.commonHeaders?.subject || "(No Subject)";
+    const text = `An email arrived but could not be forwarded.\n\nFrom: ${from}\nSubject: ${subject}\nReason: ${reason}\n\nThe original is stored in S3: ${BUCKET}/${key}`;
+    return send({
+        Simple: {
+            Subject: { Data: `[NOT FORWARDED] ${subject}`, Charset: "UTF-8" },
+            Body: { Text: { Data: text, Charset: "UTF-8" } }
+        }
+    });
+}
 
 export const handler = async (event) => {
     const record = event.Records?.[0]?.ses;
     if (!record) return;
 
-    const messageId = record.mail.messageId;
-    const sender = record.mail.source;
-    const recipients = (record.mail.destination || []).join(", ");
-    const subject = record.mail.commonHeaders?.subject || "(No Subject)";
+    const key = `${PREFIX}${record.mail.messageId}`;
+    if (record.receipt?.virusVerdict?.status === "FAIL") {
+        await sendNotice(record, key, "Amazon SES found a virus in it. Do not open the original.");
+        return;
+    }
 
-    const obj = await s3.send(new GetObjectCommand({
-        Bucket: "moses-mails",
-        Key: `general-mails/${messageId}`
-    }));
+    const obj = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: key }));
+    const raw = Buffer.from(await obj.Body.transformToByteArray());
 
-    const rawEmail = await obj.Body.transformToString();
-    const bodyText = rawEmail.split(/\r?\n\r?\n/).slice(1).join("\n\n").slice(0, 15000);
-
-    await ses.send(new SendEmailCommand({
-        Source: `"Inbound Forwarder" <mmcldint@mail.moses20608.click>`,
-        Destination: { ToAddresses: ["riadraz@gmail.com"] },
-        ReplyToAddresses: [sender],
-        Message: {
-            Subject: { Data: `[FWD from ${sender}] ${subject}`, Charset: "UTF-8" },
-            Body: {
-                Text: {
-                    Data: `From: ${sender}\nTo: ${recipients}\n\n${bodyText}`,
-                    Charset: "UTF-8"
-                }
-            }
-        }
-    }));
+    try {
+        await send({ Raw: { Data: buildForward(raw, record) } });
+    } catch (err) {
+        console.error("Forward failed", key, err);
+        if (!PERMANENT.has(err.name)) throw err; // Lambda retries these
+        await sendNotice(record, key, `${err.name}: ${err.message}`);
+    }
 };
