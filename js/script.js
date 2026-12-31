@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
       required: '必須項目をすべて入力してください。',
       sending: '送信中...',
       success: '✅ 送信が完了しました。ありがとうございます。',
-      error: '送信に失敗しました。再度お試しください。',
+      error: '送信に失敗しました。CAPTCHA認証をもう一度行い、再度送信してください。',
       confirm: '確定して送信',
       loading: '読み込み中...',
       captcha: 'CAPTCHA認証を完了してください。',
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
       required: 'Please fill in all required fields.',
       sending: 'Sending...',
       success: '✅ Submission complete. Thank you.',
-      error: 'Submission failed. Please try again.',
+      error: 'Submission failed. Please complete the CAPTCHA again and resubmit.',
       confirm: 'Confirm & Submit',
       loading: 'Loading...',
       captcha: 'Please complete the CAPTCHA verification.',
@@ -88,6 +88,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function showPane(pane) {
       [candidatePane, corporatePane, reviewPane].forEach(p => p.classList.add('hidden'));
       pane.classList.remove('hidden');
+    }
+
+    // A reCAPTCHA token works only once, so every send attempt needs a fresh one
+    function resetRecaptcha(form) {
+      currentRecaptchaToken = null;
+      const widgetId = form.querySelector('[data-recaptcha-container]')?.getAttribute('data-widget-id');
+      if (widgetId && typeof grecaptcha !== 'undefined') {
+        grecaptcha.reset(parseInt(widgetId, 10));
+      }
     }
 
     formTabBtns.forEach(btn => {
@@ -195,17 +204,16 @@ if (typeof fbq === 'function') {
         reviewContentDump.innerHTML = `<p style="color:#16a34a;font-weight:600">${msg.success}</p>`;
         reviewConfirmBtn.closest('.form-action-row').classList.add('hidden');
         form.reset();
-        // Reset reCAPTCHA widget
-        const recaptchaDiv = form.querySelector('[data-recaptcha-container]');
-        const resetWidgetIdAttr = recaptchaDiv?.getAttribute('data-widget-id');
-        if (resetWidgetIdAttr && typeof grecaptcha !== 'undefined') {
-          grecaptcha.reset(parseInt(resetWidgetIdAttr, 10));
-        }
+        resetRecaptcha(form);
       } catch (err) {
         console.error('Lambda submit error:', err);
-        reviewContentDump.insertAdjacentHTML('beforeend', `<p style="color:#ef4444">${msg.error}</p>`);
-        reviewConfirmBtn.disabled = false;
-        reviewConfirmBtn.textContent = msg.confirm;
+        // Return to the form (answers are kept) so the visitor can redo the CAPTCHA
+        resetRecaptcha(form);
+        const errorEl = document.getElementById(`${isCandidate ? 'candidate' : 'corporate'}-error-msg${suffix}`);
+        errorEl.textContent = msg.error;
+        errorEl.classList.remove('hidden');
+        showPane(isCandidate ? candidatePane : corporatePane);
+        errorEl.scrollIntoView({ block: 'center' });
       }
     });
   }
@@ -237,6 +245,29 @@ if (typeof fbq === 'function') {
       heroTitleJa.classList.toggle('hidden', isEn);
     });
   });
+
+  // --- LINKS TO A FORM ---
+  // #contact-ja / #contact-en scroll to the form card in that language.
+  // #corporate-xx and #candidate-xx also open that tab (usable as ad landing links).
+  function openFormFromHash() {
+    const match = location.hash.match(/^#(contact|corporate|candidate)-(ja|en)$/);
+    if (!match) return;
+    const [, target, lang] = match;
+    document.querySelector(`.lang-btn[data-lang="${lang}"]`).click();
+    if (target !== 'contact') {
+      document.querySelector(`#contact-${lang} .form-tab-btn[data-form^="${target}-form"]`).click();
+    }
+    document.getElementById(`contact-${lang}`).scrollIntoView();
+  }
+
+  window.addEventListener('hashchange', openFormFromHash);
+  // Clicking the same link twice does not fire hashchange
+  document.querySelectorAll('a[href^="#corporate-"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (location.hash === link.getAttribute('href')) openFormFromHash();
+    });
+  });
+  openFormFromHash();
 
   // --- DOCUMENTATION HUB (called once per language) ---
   function setupDocHub(lang) {
