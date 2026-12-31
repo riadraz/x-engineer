@@ -1,0 +1,72 @@
+name: Work item
+description: A feature, fix or task for X-Engineers
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This repository is public.** Do not write names, contact details, corporate customer information, passwords or access keys here.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Feature
+        - Bug
+        - Task
+    validations:
+      required: true
+  - type: input
+    id: backlog
+    attributes:
+      label: Backlog ID
+      description: Leave empty if it has none yet.
+      placeholder: XE-4
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong or missing, and who it affects, in one or two sentences. For a bug, add the steps to see it.
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: Small items can skip this.
+      placeholder: As a (candidate / corporate / team member), I want ... so that ...
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Two to five results that someone else can check.
+      value: |
+        - [ ] 
+        - [ ] 
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S (under half a day)
+        - M (1-2 days)
+        - L (split it into smaller issues)
+    validations:
+      required: true
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Release and rollback
+      description: What goes live, and how to undo it. This can be filled in later, but before release.
+  - type: checkboxes
+    id: done
+    attributes:
+      label: Definition of done
+      description: Leave these empty now and tick them before closing. [What each line means](https://github.com/riadraz/x-engineer/blob/main/.github/DEFINITION_OF_DONE.md)
+      options:
+        - label: Acceptance criteria are met and tested
+        - label: Works on a phone, if it has a screen
+        - label: No secrets, access keys or personal data in the code, files, issue or pull request
+        - label: Rollback step is written, if it goes to production
+        - label: Backlog is updated
