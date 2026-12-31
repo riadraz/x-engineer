@@ -147,13 +147,9 @@ jobs:
 <details>
 <summary><b>📂 docs/ フォルダの記事を見る</b></summary>
 
-- [AWSのセキュリティとコンプライアンス](docs/aws-security.md)
-- [AWS Well-Architected フレームワーク](docs/aws-well-architected-ja.md)
-- [AWSコスト最適化](docs/cost-optimization.md)
-- [AWS DB移行](docs/db-migration.md)
-- [AWS IoT Greengrass V2 入門](docs/greengrass-v2-intro-ja.md)
-- [AWS IoT Core MQTT ベストプラクティス](docs/iot-core-mqtt-bestpractice-ja.md)
-- [Lambda Edge キオスク](docs/lambda-edge-kiosk-ja.md)
-- [AWS コンテンツリレーハブ](content-relay-hub-overview-ja.md)
+- テクニカルポートフォリオ：[日本語](docs/portfolio-ja.md) / [English](docs/portfolio-en.md)
+- X-Engineer システムアーキテクチャ & AWS パイプライン：[日本語](docs/x-engineer-architecture-ja.md) / [English](docs/x-engineer-architecture-en.md)
+- AWSアーキテクチャのコストと監査 Part 1：[日本語](docs/aws-architecture-cost-audit-part1-ja.md) / [English](docs/aws-architecture-cost-audit-part1-en.md)
+- AWSアーキテクチャのコストと監査 Part 2：[日本語](docs/aws-architecture-cost-audit-part2-ja.md) / [English](docs/aws-architecture-cost-audit-part2-en.md)
 
 </details>
